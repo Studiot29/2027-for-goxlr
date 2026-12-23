@@ -1,0 +1,148 @@
+diff --git a/initialiser/src/main.rs b/initialiser/src/main.rs
+index b90480be..3a5896d0 100644
+--- a/initialiser/src/main.rs
++++ b/initialiser/src/main.rs
+@@ -180,9 +180,15 @@ fn initialize_device(handle: &mut DeviceHandle<GlobalContext>) -> Result<(), Err
+     // The GoXLR is not initialised, we need to fix that..
+     let _ = handle.set_auto_detach_kernel_driver(true);
+ 
+-    handle
+-        .claim_interface(0)
+-        .context("Couldn't claim device interface")?;
++    let macos = cfg!(target_os = "macos");
++    let claimed = match handle.claim_interface(0) {
++        Ok(()) => true,
++        Err(e) if macos => {
++            println!("Warning: couldn't claim interface 0 ({e}), continuing without it");
++            false
++        }
++        Err(e) => return Err(e).context("Couldn't claim device interface"),
++    };
+ 
+     // Activate the GoXLR Vendor interface..
+     let request_type = rusb::request_type(In, Vendor, Interface);
+@@ -190,26 +196,49 @@ fn initialize_device(handle: &mut DeviceHandle<GlobalContext>) -> Result<(), Err
+     handle
+         .read_control(request_type, 0, 0, 0, &mut buf, Duration::from_secs(1))
+         .context("Couldn't activate vendor interface")?;
++    println!("Vendor global data: {buf:02x?}");
+ 
+     // Now activate audio..
+     let request_type = rusb::request_type(Out, Class, Interface);
+-    handle
+-        .write_control(
+-            request_type,
+-            1,
+-            0x0100,
+-            0x2900,
+-            &[0x80, 0xbb, 0x00, 0x00],
+-            Duration::from_secs(1),
+-        )
+-        .context("Couldn't activate device audio")?;
++    match handle.write_control(
++        request_type,
++        1,
++        0x0100,
++        0x2900,
++        &[0x80, 0xbb, 0x00, 0x00],
++        Duration::from_secs(1),
++    ) {
++        Ok(_) => println!("Audio activation (SET CUR 48000) accepted"),
++        Err(e) if macos => println!("Warning: audio activation failed ({e}), continuing"),
++        Err(e) => return Err(e).context("Couldn't activate device audio"),
++    }
+ 
+-    handle
+-        .release_interface(0)
+-        .context("Couldn't release device interface")?;
++    if claimed {
++        handle
++            .release_interface(0)
++            .context("Couldn't release device interface")?;
++    }
+ 
+     // Trigger a reset on the device, to hard reload kernel drivers, and reinit audio..
+-    handle.reset().context("Couldn't reset device")?;
++    if macos && std::env::var_os("GOXLR_SKIP_RESET").is_some() {
++        println!("USB reset skipped (GOXLR_SKIP_RESET)");
++    } else {
++        match handle.reset() {
++            Ok(()) => println!("USB reset done"),
++            Err(e) if macos => println!("Warning: USB reset failed ({e}), continuing"),
++            Err(e) => return Err(e).context("Couldn't reset device"),
++        }
++    }
++
++    // Verify the vendor interface now answers (same request the daemon starts with).
++    if macos {
++        std::thread::sleep(Duration::from_millis(1500));
++        let request_type = rusb::request_type(Out, Vendor, Interface);
++        match handle.write_control(request_type, 1, 0, 0, &[], Duration::from_secs(1)) {
++            Ok(_) => println!("Check: vendor bRequest 1 accepted"),
++            Err(e) => println!("Check: vendor bRequest 1 refused ({e})"),
++        }
++    }
+ 
+     Ok(())
+ }
+diff --git a/usb/src/device/libusb/device.rs b/usb/src/device/libusb/device.rs
+index dc8710b9..d67b4890 100644
+--- a/usb/src/device/libusb/device.rs
++++ b/usb/src/device/libusb/device.rs
+@@ -190,24 +190,48 @@ impl AttachGoXLR for GoXLRUSB {
+             if device_is_claimed {
+                 goxlr.handle.release_interface(0)?;
+             }
+-            goxlr.handle.set_auto_detach_kernel_driver(true)?;
+-
+-            if goxlr.handle.claim_interface(0).is_err() {
+-                return Err(anyhow!("Unable to Claim Device"));
++            let macos = cfg!(target_os = "macos");
++            if !macos {
++                goxlr.handle.set_auto_detach_kernel_driver(true)?;
+             }
+ 
++            // On macOS usbaudiod holds the interfaces; endpoint 0 requests don't need a claim.
++            let claimed = match goxlr.handle.claim_interface(0) {
++                Ok(()) => true,
++                Err(e) if macos => {
++                    warn!("Unable to claim interface 0 ({}), continuing without it", e);
++                    false
++                }
++                Err(_) => return Err(anyhow!("Unable to Claim Device")),
++            };
++
+             debug!("Activating Vendor Interface...");
+-            goxlr.read_control(0, 0, 0, 24)?;
++            let data = goxlr.read_control(0, 0, 0, 24)?;
++            info!("Vendor global data: {:02x?}", data);
+ 
+             // Now activate audio..
+             debug!("Activating Audio...");
+-            goxlr.write_class_control(1, 0x0100, 0x2900, &[0x80, 0xbb, 0x00, 0x00])?;
++            match goxlr.write_class_control(1, 0x0100, 0x2900, &[0x80, 0xbb, 0x00, 0x00]) {
++                Ok(()) => info!("Audio activation (SET CUR 48000) accepted"),
++                Err(e) if macos => warn!("Audio activation failed ({}), continuing", e),
++                Err(e) => return Err(e.into()),
++            }
+ 
+             // Reset the device, so ALSA can pick it up again..
+-            goxlr.handle.reset()?;
++            if macos && std::env::var_os("GOXLR_SKIP_RESET").is_some() {
++                warn!("USB reset skipped (GOXLR_SKIP_RESET)");
++            } else {
++                match goxlr.handle.reset() {
++                    Ok(()) => info!("USB reset done"),
++                    Err(e) if macos => warn!("USB reset failed ({}), continuing", e),
++                    Err(e) => return Err(e.into()),
++                }
++            }
+ 
+             // Now release the interface, so ALSA doesn't catch it mid reset..
+-            goxlr.handle.release_interface(0)?;
++            if claimed {
++                goxlr.handle.release_interface(0)?;
++            }
+ 
+             // Reattempt the reset..
+             goxlr.write_control(1, 0, 0, &[])?;

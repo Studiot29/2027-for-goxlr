@@ -1,0 +1,453 @@
+{
+ "config": {
+  "http_settings": {
+   "enabled": true,
+   "bind_address": "localhost",
+   "cors_enabled": false,
+   "port": 14564
+  },
+  "daemon_version": "1.2.4",
+  "driver_interface": {
+   "interface": "LIBUSB",
+   "version": [
+    1,
+    0,
+    27,
+    null
+   ]
+  },
+  "latest_firmware": {
+   "Unknown": null,
+   "Full": {
+    "version": [
+     1,
+     4,
+     3,
+     110
+    ],
+    "change_log": "\n    1.4.3.110:\n\n    - Submix feature.\n    - Fixed a bug causing fader LEDs to not reach 100%.\n    - Removed unused Latency Control from USB descriptor.\n    "
+   },
+   "Mini": {
+    "version": [
+     1,
+     2,
+     1,
+     49
+    ],
+    "change_log": "\n    1.2.1.49:\n\n    - Fixed a bug causing the GoXLR to be muted if the optical input\n    is connected to a 44.1 kHz source.\n    - Fixed a bug where unmuting an output does not restore the correct\n    value until fader is moved.\n\n    1.2.0.47:\n\n    - Submix feature.\n    - Fixed audio pops/clicks on optical input.\n    - Removed unused Latency Control from USB descriptor.\n    "
+   }
+  },
+  "locale": {
+   "user_locale": null,
+   "system_locale": "fr_FR"
+  },
+  "activation": {
+   "active_path": null,
+   "app_path": null
+  },
+  "autostart_enabled": false,
+  "show_tray_icon": true,
+  "tts_enabled": null,
+  "allow_network_access": false,
+  "log_level": "Debug",
+  "firmware_source": "Live",
+  "open_ui_on_launch": false,
+  "platform": "macos",
+  "handle_macos_aggregates": true
+ },
+ "firmware": {},
+ "mixers": {
+  "MASQUE": {
+   "hardware": {
+    "versions": {
+     "firmware": [
+      1,
+      2,
+      1,
+      49
+     ],
+     "fpga_count": 1,
+     "dice": [
+      1,
+      2,
+      1,
+      49
+     ]
+    },
+    "serial_number": "MASQUE",
+    "manufactured_date": "2000-01-01",
+    "device_type": "Mini",
+    "colour_way": "Black",
+    "usb_device": {
+     "manufacturer_name": "TC-Helicon",
+     "product_name": "GoXLRMini",
+     "version": [
+      2,
+      0,
+      0
+     ],
+     "bus_number": 0,
+     "address": 3,
+     "identifier": null
+    }
+   },
+   "shutdown_commands": [],
+   "sleep_commands": [],
+   "wake_commands": [],
+   "fader_status": {
+    "A": {
+     "channel": "Mic",
+     "mute_type": "All",
+     "scribble": null,
+     "mute_state": "Unmuted"
+    },
+    "B": {
+     "channel": "Chat",
+     "mute_type": "All",
+     "scribble": null,
+     "mute_state": "Unmuted"
+    },
+    "C": {
+     "channel": "Music",
+     "mute_type": "All",
+     "scribble": null,
+     "mute_state": "Unmuted"
+    },
+    "D": {
+     "channel": "System",
+     "mute_type": "All",
+     "scribble": null,
+     "mute_state": "Unmuted"
+    }
+   },
+   "mic_status": {
+    "mic_type": "Condenser",
+    "mic_gains": {
+     "Dynamic": 52,
+     "Condenser": 30,
+     "Jack": 30
+    },
+    "equaliser": {
+     "gain": {
+      "Equalizer500Hz": 0,
+      "Equalizer63Hz": 0,
+      "Equalizer2KHz": 0,
+      "Equalizer4KHz": 0,
+      "Equalizer1KHz": 0,
+      "Equalizer16KHz": 0,
+      "Equalizer125Hz": 0,
+      "Equalizer8KHz": 0,
+      "Equalizer250Hz": 0,
+      "Equalizer31Hz": 0
+     },
+     "frequency": {
+      "Equalizer1KHz": 1000.0,
+      "Equalizer31Hz": 31.5,
+      "Equalizer125Hz": 125.0,
+      "Equalizer16KHz": 16000.0,
+      "Equalizer250Hz": 250.0,
+      "Equalizer2KHz": 2000.0,
+      "Equalizer63Hz": 63.0,
+      "Equalizer4KHz": 4000.0,
+      "Equalizer8KHz": 8000.0,
+      "Equalizer500Hz": 500.0
+     }
+    },
+    "equaliser_mini": {
+     "gain": {
+      "Equalizer8KHz": -3,
+      "Equalizer1KHz": 2,
+      "Equalizer250Hz": 0,
+      "Equalizer3KHz": 2,
+      "Equalizer500Hz": -3,
+      "Equalizer90Hz": -9
+     },
+     "frequency": {
+      "Equalizer90Hz": 30.0,
+      "Equalizer250Hz": 120.0,
+      "Equalizer500Hz": 400.0,
+      "Equalizer1KHz": 2000.0,
+      "Equalizer8KHz": 12000.0,
+      "Equalizer3KHz": 2600.0
+     }
+    },
+    "noise_gate": {
+     "threshold": -50,
+     "attack": 0,
+     "release": 19,
+     "enabled": true,
+     "attenuation": 51
+    },
+    "compressor": {
+     "threshold": -15,
+     "ratio": 8,
+     "attack": 1,
+     "release": 9,
+     "makeup_gain": 5
+    }
+   },
+   "levels": {
+    "submix_supported": true,
+    "output_monitor": "Headphones",
+    "volumes": {
+     "Mic": 254,
+     "LineIn": 128,
+     "Console": 128,
+     "System": 154,
+     "Game": 128,
+     "Chat": 162,
+     "Sample": 255,
+     "Music": 89,
+     "Headphones": 191,
+     "MicMonitor": 255,
+     "LineOut": 255
+    },
+    "submix": null,
+    "bleep": -20,
+    "deess": 0
+   },
+   "router": {
+    "Microphone": {
+     "Headphones": false,
+     "BroadcastMix": true,
+     "ChatMic": true,
+     "Sampler": true,
+     "LineOut": true,
+     "StreamMix2": true
+    },
+    "Chat": {
+     "Headphones": true,
+     "BroadcastMix": true,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": true,
+     "StreamMix2": false
+    },
+    "Music": {
+     "Headphones": true,
+     "BroadcastMix": true,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": true,
+     "StreamMix2": false
+    },
+    "Game": {
+     "Headphones": true,
+     "BroadcastMix": true,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": true,
+     "StreamMix2": true
+    },
+    "Console": {
+     "Headphones": false,
+     "BroadcastMix": false,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": false,
+     "StreamMix2": true
+    },
+    "LineIn": {
+     "Headphones": false,
+     "BroadcastMix": false,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": false,
+     "StreamMix2": false
+    },
+    "System": {
+     "Headphones": true,
+     "BroadcastMix": true,
+     "ChatMic": false,
+     "Sampler": false,
+     "LineOut": true,
+     "StreamMix2": false
+    },
+    "Samples": {
+     "Headphones": true,
+     "BroadcastMix": true,
+     "ChatMic": true,
+     "Sampler": false,
+     "LineOut": true,
+     "StreamMix2": true
+    }
+   },
+   "cough_button": {
+    "is_toggle": false,
+    "mute_type": "All",
+    "state": "Unmuted"
+   },
+   "lighting": {
+    "animation": {
+     "supported": true,
+     "mode": "None",
+     "mod1": 0,
+     "mod2": 0,
+     "waterfall_direction": "Down"
+    },
+    "faders": {
+     "D": {
+      "style": "TwoColour",
+      "colours": {
+       "colour_one": "000000",
+       "colour_two": "4000FF"
+      }
+     },
+     "C": {
+      "style": "TwoColour",
+      "colours": {
+       "colour_one": "000000",
+       "colour_two": "4000FF"
+      }
+     },
+     "B": {
+      "style": "TwoColour",
+      "colours": {
+       "colour_one": "000000",
+       "colour_two": "4000FF"
+      }
+     },
+     "A": {
+      "style": "TwoColour",
+      "colours": {
+       "colour_one": "000000",
+       "colour_two": "4000FF"
+      }
+     }
+    },
+    "buttons": {
+     "Fader2Mute": {
+      "off_style": "Colour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     },
+     "Fader1Mute": {
+      "off_style": "Colour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     },
+     "Bleep": {
+      "off_style": "DimmedColour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     },
+     "Fader4Mute": {
+      "off_style": "Colour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     },
+     "Fader3Mute": {
+      "off_style": "Colour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     },
+     "Cough": {
+      "off_style": "DimmedColour2",
+      "colours": {
+       "colour_one": "00FF08",
+       "colour_two": "4000FF"
+      }
+     }
+    },
+    "simple": {
+     "Global": {
+      "colour_one": "4000FF"
+     },
+     "Accent": {
+      "colour_one": "4000FF"
+     }
+    },
+    "sampler": {},
+    "encoders": {}
+   },
+   "effects": null,
+   "sampler": null,
+   "settings": {
+    "display": {
+     "gate": "Advanced",
+     "compressor": "Advanced",
+     "equaliser": "Advanced",
+     "equaliser_fine": "Advanced"
+    },
+    "mute_hold_duration": 500,
+    "vc_mute_also_mute_cm": true,
+    "enable_monitor_with_fx": false,
+    "reset_sampler_on_clear": true,
+    "lock_faders": false,
+    "fade_duration": 500,
+    "vod_mode": "Routable"
+   },
+   "button_down": {
+    "Fader1Mute": false,
+    "Fader2Mute": false,
+    "Fader3Mute": false,
+    "Fader4Mute": false,
+    "Bleep": false,
+    "Cough": false,
+    "EffectSelect1": false,
+    "EffectSelect2": false,
+    "EffectSelect3": false,
+    "EffectSelect4": false,
+    "EffectSelect5": false,
+    "EffectSelect6": false,
+    "EffectFx": false,
+    "EffectMegaphone": false,
+    "EffectRobot": false,
+    "EffectHardTune": false,
+    "SamplerSelectA": false,
+    "SamplerSelectB": false,
+    "SamplerSelectC": false,
+    "SamplerTopLeft": false,
+    "SamplerTopRight": false,
+    "SamplerBottomLeft": false,
+    "SamplerBottomRight": false,
+    "SamplerClear": false
+   },
+   "profile_name": "GoXLRmini + Pod MIC",
+   "mic_profile_name": "Rode PODMIC"
+  }
+ },
+ "paths": {
+  "profile_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/profiles",
+  "mic_profile_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/mic-profiles",
+  "samples_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/samples",
+  "presets_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/presets",
+  "icons_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/icons",
+  "logs_directory": "/Users/utilisateur/Library/Application Support/org.GoXLR-on-Linux.GoXLR-Utility/logs"
+ },
+ "files": {
+  "profiles": [
+   "Default",
+   "Default - Red",
+   "Default - Teal Blue",
+   "Default - Vaporwave",
+   "GoXLRmini + Pod MIC",
+   "New Profile",
+   "Sleep"
+  ],
+  "mic_profiles": [
+   "Default",
+   "Go xlr mini + podmic",
+   "GoXLR - Condenser",
+   "GoXLR - Dynamic",
+   "GoXLR - Headset",
+   "GoXLR mini - Condenser",
+   "GoXLR mini - Dynamic",
+   "GoXLR mini - Headset",
+   "Rode PODMIC"
+  ],
+  "presets": [],
+  "samples": {},
+  "icons": []
+ }
+}

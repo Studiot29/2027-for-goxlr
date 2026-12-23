@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>fr</string>
+	<!-- L'app existe en français et en anglais (textes dans le code) : avec cette liste, les menus
+	     fournis par macOS suivent la langue du système. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>2027 for GoXLR</string>
+	<key>CFBundleDisplayName</key>
+	<string>2027 for GoXLR</string>
+	<key>CFBundleIdentifier</key>
+	<string>fr.studio.2027-for-goxlr</string>
+	<key>CFBundleExecutable</key>
+	<string>GoXLR2027</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>27.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<!-- Fermeture toujours annoncée à l'app : elle doit pouvoir arrêter le moteur qu'elle a lancé. -->
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<!-- L'app parle au moteur en HTTP et WebSocket sur la boucle locale seulement. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+	<!-- Le moteur embarqué ouvre les entrées audio de la GoXLR (sampler) : sans ce texte, macOS
+	     l'arrêterait à la première demande d'accès au micro. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Le moteur de l’app utilise les entrées audio de la GoXLR pour l’enregistrement des samples.</string>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+.build/
+dist/
+apercus/
+goxlr-utility/
+.DS_Store
+.swiftpm/
