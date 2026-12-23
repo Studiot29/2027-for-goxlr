@@ -2,7 +2,9 @@
 
 A native macOS app to control a GoXLR Mini. The GoXLR never got an official Mac app; this one gives it a 2027-style interface on top of the open-source [GoXLR Utility](https://github.com/GoXLR-on-Linux/goxlr-utility) engine.
 
-Independent project, not affiliated with TC-Helicon or Music Tribe. GoXLR is a trademark of its owner.
+GoXLR Utility already runs on macOS on its own: the project publishes Mac packages, which its README describes as "still somewhat experimental". If you only need its web interface, use theirs. This app adds a native Mac interface and does not install anything with administrator rights.
+
+Independent project, not affiliated with TC-Helicon, Music Tribe or the GoXLR Utility team. GoXLR is a trademark of its owner.
 
 [Français](README.fr.md)
 
