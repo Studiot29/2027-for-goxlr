@@ -70,7 +70,7 @@ mkdir "$TMP/dmg"
 cp -R "$APP" "$TMP/dmg/"
 ln -s /Applications "$TMP/dmg/Applications"
 rm -f "$DMG"
-hdiutil create -volname "$NOM" -srcfolder "$TMP/dmg" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+hdiutil create -volname "$NOM" -srcfolder "$TMP/dmg" -fs HFS+ -format ULMO -ov "$DMG" >/dev/null
 hdiutil verify "$DMG"
 
 echo "== Fait"
